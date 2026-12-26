@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  STRIPE
+  PAYHERE
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  SPAM
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum NotificationType {
+  AUTH
+  BOOKING
+  PAYMENT
+  INQUIRY
+  SYSTEM
+}
+
+model User {
+  id           String         @id @default(cuid())
+  fullName     String
+  email        String         @unique
+  phone        String?
+  passwordHash String
+  role         Role           @default(CUSTOMER)
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  bookings      Booking[]
+  payments      Payment[]
+  reviews       Review[]
+  notifications Notification[]
+
+  @@index([role])
+  @@index([isActive])
+}
+
+model Destination {
+  id               String    @id @default(cuid())
+  name             String
+  slug             String    @unique
+  country          String
+  description      String
+  locationInfo     String?
+  mainImage        String
+  additionalImages String[]  @default([])
+  isActive         Boolean   @default(true)
+  sortOrder        Int       @default(0)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  packages Package[]
+
+  @@index([isActive, sortOrder])
+  @@index([country])
+}
+
+model Package {
+  id               String   @id @default(cuid())
+  destinationId    String
+  title            String
+  slug             String   @unique
+  shortDescription String
+  fullDescription  String
+  price            Decimal  @db.Decimal(10, 2)
+  durationDays     Int
+  durationNights   Int
+  durationLabel    String
+  includedServices String[] @default([])
+  excludedServices String[] @default([])
+  maxTravellers    Int      @default(12)
+  isAvailable      Boolean  @default(true)
+  isPublished      Boolean  @default(true)
+  isFeatured       Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  destination    Destination           @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  images         PackageImage[]
+  availabilities PackageAvailability[]
+  bookings       Booking[]
+  reviews        Review[]
+
+  @@index([destinationId])
+  @@index([isPublished, isAvailable])
+  @@index([isFeatured])
+  @@index([price])
+}
+
+model PackageImage {
+  id        String   @id @default(cuid())
+  packageId String
+  url       String
+  altText   String?
+  isPrimary Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  package Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@index([packageId, sortOrder])
+}
+
+model PackageAvailability {
+  id            String   @id @default(cuid())
+  packageId     String
+  travelDate    DateTime @db.Date
+  totalCapacity Int
+  bookedCount   Int      @default(0)
+  isAvailable   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  package  Package   @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@unique([packageId, travelDate])
+  @@index([packageId, travelDate])
+}
+
+model Booking {
+  id                    String        @id @default(cuid())
+  bookingReference      String        @unique
+  customerId            String
+  packageId             String
+  availabilityId        String?
+  travelDate            DateTime      @db.Date
+  travellerCount        Int
+  totalAmount           Decimal       @db.Decimal(10, 2)
+  bookingDate           DateTime      @default(now())
+  status                BookingStatus @default(PENDING)
+  paymentStatus         PaymentStatus @default(PENDING)
+  cancellationRequested Boolean       @default(false)
+  cancellationReason    String?
+  notes                 String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  customer     User                 @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  package      Package              @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  availability PackageAvailability? @relation(fields: [availabilityId], references: [id], onDelete: SetNull)
+  travellers   Traveller[]
+  payments     Payment[]
+  review       Review?
+
+  @@index([customerId, createdAt])
+  @@index([packageId, travelDate])
+  @@index([status])
+  @@index([paymentStatus])
+}
+
+model Traveller {
+  id              String   @id @default(cuid())
+  bookingId       String
+  fullName        String
+  email           String?
+  phone           String?
+  age             Int?
+  passportNumber  String?
+  nationality     String?
+  specialRequests String?
+  createdAt       DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+}
+
+model Payment {
+  id               String          @id @default(cuid())
+  bookingId        String
+  customerId       String
+  provider         PaymentProvider @default(STRIPE)
+  amount           Decimal         @db.Decimal(10, 2)
+  currency         String          @default("USD")
+  status           PaymentStatus   @default(PENDING)
+  transactionRef   String?         @unique
+  gatewaySessionId String?
+  gatewayPayload   Json?
+  paidAt           DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  booking  Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  customer User    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  @@index([bookingId])
+  @@index([customerId, createdAt])
+  @@index([status])
+}
+
+model Inquiry {
+  id                   String        @id @default(cuid())
+  fullName             String
+  email                String
+  phone                String?
+  preferredDestination String?
+  message              String
+  status               InquiryStatus @default(NEW)
+  adminNotes           String?
+  ipHash               String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model Review {
+  id         String       @id @default(cuid())
+  customerId String
+  packageId  String
+  bookingId  String       @unique
+  rating     Int
+  comment    String
+  status     ReviewStatus @default(PENDING)
+  adminReply String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  customer User    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  package  Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  booking  Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([packageId, status])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType @default(SYSTEM)
+  isRead    Boolean          @default(false)
+  link      String?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+}
+
+model WebsiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  title     String?
+  content   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
