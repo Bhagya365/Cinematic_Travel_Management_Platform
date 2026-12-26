@@ -1,0 +1,327 @@
+/* =========================================================
+   CINEMATIC TRAVELS — SUBPAGES & DASHBOARD STYLES
+   Strictly inherits design tokens from styles.css
+   ========================================================= */
+
+.ct-page {
+  min-height: 100vh;
+  padding: 6.5rem 0 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.ct-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.ct-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-card);
+  padding: 2rem;
+}
+
+.ct-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.ct-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.5), var(--shadow-glow);
+}
+
+.ct-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.ct-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.ct-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.ct-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--glass-border);
+  background: rgba(108, 166, 217, 0.14);
+  color: var(--highlight);
+}
+
+.ct-badge-success {
+  background: rgba(46, 204, 113, 0.15);
+  border-color: rgba(46, 204, 113, 0.4);
+  color: #6ee7b7;
+}
+
+.ct-badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fcd34d;
+}
+
+.ct-badge-danger {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.ct-alert {
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--glass-border);
+}
+
+.ct-alert-error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.ct-alert-success {
+  background: rgba(46, 204, 113, 0.15);
+  border-color: rgba(46, 204, 113, 0.45);
+  color: #a7f3d0;
+}
+
+.ct-alert-info {
+  background: rgba(108, 166, 217, 0.14);
+  border-color: rgba(108, 166, 217, 0.4);
+  color: var(--highlight);
+}
+
+.ct-auth-shell {
+  max-width: 500px;
+  margin: 2rem auto 0;
+}
+
+.ct-filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr auto;
+  gap: 0.9rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+
+.ct-filter-bar .form-group {
+  margin-bottom: 0;
+}
+
+.ct-dest-filter {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: -1.5rem auto 2.5rem;
+  max-width: 720px;
+}
+
+.ct-dest-filter input,
+.ct-dest-filter select {
+  background: rgba(5, 11, 24, 0.65);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 0.7rem 1.2rem;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  min-width: 220px;
+  backdrop-filter: blur(12px);
+}
+
+.ct-dest-filter input:focus,
+.ct-dest-filter select:focus {
+  border-color: var(--accent);
+}
+
+.ct-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.ct-tab {
+  padding: 0.6rem 1.15rem;
+  border-radius: 50px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all var(--transition-fast);
+}
+
+.ct-tab:hover,
+.ct-tab.active {
+  background: linear-gradient(135deg, var(--accent), #4a8fc7);
+  color: var(--bg-primary);
+  border-color: var(--accent);
+}
+
+.ct-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ct-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.ct-table th,
+.ct-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(108, 166, 217, 0.12);
+  vertical-align: middle;
+}
+
+.ct-table th {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ct-table td {
+  color: var(--text-secondary);
+}
+
+.ct-admin-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.ct-admin-sidebar {
+  position: sticky;
+  top: 5.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.2rem;
+}
+
+.ct-admin-nav-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: all var(--transition-fast);
+}
+
+.ct-admin-nav-btn:hover {
+  background: rgba(108, 166, 217, 0.1);
+  color: var(--highlight);
+}
+
+.ct-admin-nav-btn.active {
+  background: linear-gradient(135deg, var(--accent), #4a8fc7);
+  color: var(--bg-primary);
+  font-weight: 700;
+}
+
+.ct-reviews-strip {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(108, 166, 217, 0.14);
+}
+
+.ct-step-pills {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.ct-step-pill {
+  padding: 0.45rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
+.ct-step-pill.active {
+  border-color: var(--accent);
+  background: rgba(108, 166, 217, 0.16);
+  color: var(--highlight);
+}
+
+@media (max-width: 1024px) {
+  .ct-grid-3,
+  .ct-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ct-filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ct-admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .ct-admin-sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .ct-admin-nav-btn {
+    width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .ct-container {
+    padding: 0 1.2rem;
+  }
+  .ct-grid-3,
+  .ct-grid-2,
+  .ct-grid-4,
+  .ct-filter-bar {
+    grid-template-columns: 1fr;
+  }
+}
