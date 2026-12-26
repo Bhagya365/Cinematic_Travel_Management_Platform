@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover extraordinary destinations and unforgettable journeys with our premium cinematic travel experience. From Sri Lanka to Paris, your next adventure starts here." />
+  <meta name="keywords" content="travel, tourism, luxury travel, destinations, tour packages, Sri Lanka, Maldives, Bali, Switzerland, Dubai, Paris" />
+  <meta name="author" content="Cinematic Travels" />
+  <meta property="og:title" content="Cinematic Travels — The World Is Waiting For You" />
+  <meta property="og:description" content="Premium cinematic travel experiences. Discover breathtaking destinations across the globe." />
+  <meta property="og:type" content="website" />
+
+  <title>Cinematic Travels — The World Is Waiting For You</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts preconnect & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,400&display=swap" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       SCROLL PROGRESS BAR
+       ===================================================== -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       BACKGROUND VIDEO (Fixed, Full-Screen)
+       ===================================================== -->
+  <div id="bg-video-wrap" aria-hidden="true">
+    <video
+      id="bg-video"
+      muted
+      playsinline
+      preload="auto"
+      poster="assets/images/about/about-1.jpg"
+      disablepictureinpicture
+    >
+      <source src="Source/video_2026-09-28_09-14-15.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div id="bg-overlay" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       MOBILE NAV OVERLAY
+       ===================================================== -->
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       MOBILE NAV PANEL
+       ===================================================== -->
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="#" id="mobile-auth-btn">Sign In</a>
+    <a href="#" id="mobile-dashboard-btn" style="display:none;">Dashboard</a>
+    <a href="#contact" class="mobile-cta">Plan Your Journey</a>
+  </nav>
+
+  <!-- =====================================================
+       NAVIGATION BAR
+       ===================================================== -->
+  <header id="navbar" role="banner">
+    <!-- Logo -->
+    <a href="#hero" class="nav-logo" aria-label="Cinematic Travels Home">
+      <div class="logo-icon" aria-hidden="true">CT</div>
+      <div>
+        <span class="logo-text">Cinematic Travels</span>
+        <span class="logo-sub">Luxury · Discovery · Adventure</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#hero" id="nav-home">Home</a>
+      <a href="#about" id="nav-about">About</a>
+      <a href="#destinations" id="nav-destinations">Destinations</a>
+      <a href="#services" id="nav-services">Services</a>
+      <a href="#contact" id="nav-contact">Contact</a>
+      <button type="button" id="nav-auth-btn" class="ct-nav-pill">Sign In</button>
+      <button type="button" id="nav-dashboard-btn" class="ct-nav-pill" style="display:none;">Dashboard</button>
+      <a href="#contact" class="nav-cta">Plan Your Journey</a>
+    </nav>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- =====================================================
+       MAIN CONTENT
+       ===================================================== -->
+  <main>
+
+    <!-- ===================================================
+         SECTION 01 — HERO
+         =================================================== -->
+    <section id="hero" aria-label="Hero section">
+      <!-- Floating Particles -->
+      <div id="hero-particles" class="hero-particles" aria-hidden="true"></div>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow" aria-hidden="true">Premium Cinematic Travel</div>
+
+        <h1 class="hero-title">
+          THE WORLD IS<br /><span>WAITING FOR YOU</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Discover Extraordinary Places. Experience Unforgettable Journeys.
+        </p>
+
+        <p class="hero-desc">
+          From breathtaking destinations to unforgettable adventures, discover the beauty of the world with us. Your next great journey starts here.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#destinations" class="btn btn-primary" id="hero-explore-btn">
+            <i class="fas fa-compass" aria-hidden="true"></i>
+            Explore Destinations
+          </a>
+          <a href="#contact" class="btn btn-outline" id="hero-plan-btn">
+            <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+            Plan Your Journey
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats Strip -->
+      <div class="hero-stats" aria-label="Travel statistics">
+        <div class="hero-stat">
+          <span class="num" data-count="150" data-suffix="+">0+</span>
+          <span class="label">Destinations</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num" data-count="12000" data-suffix="+">0+</span>
+          <span class="label">Happy Travellers</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num" data-count="98" data-suffix="%">0%</span>
+          <span class="label">Satisfaction Rate</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num" data-count="15" data-suffix="yr">0yr</span>
+          <span class="label">Years of Excellence</span>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <!-- <button id="scroll-indicator" class="scroll-indicator" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <div class="scroll-mouse" aria-hidden="true"></div>
+        <div class="scroll-chevron" aria-hidden="true">
+          <i class="fas fa-chevron-down"></i>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </button> -->
+    </section>
+
+    <!-- ===================================================
+         SECTION 02 — ABOUT
+         =================================================== -->
+    <section id="about" class="section" aria-label="About us section">
+      <div class="section-inner">
+        <div class="about-grid">
+
+          <!-- Images Column -->
+          <div class="about-images reveal-left">
+            <div class="about-img-card about-img-1">
+              <img src="assets/images/about/about-1.jpg" alt="Scenic travel destination with lush landscapes" loading="lazy" />
+            </div>
+            <div class="about-img-card about-img-2">
+              <img src="assets/images/about/about-2.jpg" alt="Beautiful travel scenery and adventure" loading="lazy" />
+            </div>
+            <div class="about-img-card about-img-3">
+              <img src="assets/images/about/about-5.jpg" alt="Memorable travel experience" loading="lazy" />
+            </div>
+            <div class="about-badge">
+              <span class="badge-num">15+</span>
+              <span class="badge-text">Years of<br />Excellence</span>
+            </div>
+          </div>
+
+          <!-- Text Column -->
+          <div class="about-text">
+            <div class="reveal">
+              <div class="section-label" aria-hidden="true">02 — About Us</div>
+              <h2 class="section-heading">TRAVEL BEYOND<br />THE ORDINARY</h2>
+              <p class="section-subheading">Creating Journeys. Connecting Experiences.</p>
+              <p class="section-desc">
+                We believe travelling is more than visiting new places. It is about discovering different cultures, experiencing new adventures, and creating memories that last a lifetime. Our team is dedicated to making every journey comfortable, exciting, and unforgettable.
+              </p>
+            </div>
+
+            <div class="about-features">
+              <div class="feature-item reveal delay-1">
+                <div class="feature-icon" aria-hidden="true">
+                  <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="feature-info">
+                  <h4>Personalized Travel</h4>
+                  <p>Travel experiences designed around your interests, preferences, and dreams.</p>
+                </div>
+              </div>
+
+              <div class="feature-item reveal delay-2">
+                <div class="feature-icon" aria-hidden="true">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-info">
+                  <h4>Trusted Services</h4>
+                  <p>Reliable, professional assistance throughout every step of your journey.</p>
+                </div>
+              </div>
+
+              <div class="feature-item reveal delay-3">
+                <div class="feature-icon" aria-hidden="true">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div class="feature-info">
+                  <h4>Unforgettable Experiences</h4>
+                  <p>Discover extraordinary destinations and create lasting memories with us.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal delay-4" style="margin-top:1rem;">
+              <a href="#contact" class="btn btn-primary" id="about-contact-btn">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                Start Your Journey
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         SECTION 03 — DESTINATIONS
+         =================================================== -->
+    <section id="destinations" class="section" aria-label="Destinations section">
+      <div class="section-inner">
+
+        <!-- Header -->
+        <div class="destinations-header">
+          <div class="reveal">
+            <div class="section-label" aria-hidden="true">03 — Destinations</div>
+            <h2 class="section-heading">EXPLORE THE WORLD</h2>
+            <p class="section-subheading">Find Your Next Dream Destination.</p>
+            <p class="section-desc">
+              Discover incredible destinations, breathtaking landscapes, and unforgettable experiences. Wherever your dreams take you, we are here to help you explore.
+            </p>
+          </div>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div class="destinations-grid" role="list">
+
+          <!-- Sri Lanka -->
+          <article class="dest-card reveal delay-1" role="listitem" aria-label="Sri Lanka destination">
+            <img src="assets/images/destinations/sri-lanka.jpg" alt="Sri Lanka — golden beaches, wildlife, mountains and cultural heritage" loading="lazy" />
+            <div class="dest-overlay" aria-hidden="true"></div>
+            <div class="dest-info">
+              <div class="dest-num" aria-hidden="true">01</div>
+              <h3 class="dest-name">Sri Lanka</h3>
+              <p class="dest-desc">Beautiful beaches, wildlife, mountains, and rich cultural heritage await you on this island paradise.</p>
+              <a href="#contact" class="dest-btn" aria-label="Explore Sri Lanka — contact us">Explore More</a>
+            </div>
+          </article>
+
+          <!-- Maldives -->
+          <article class="dest-card reveal delay-2" role="listitem" aria-label="Maldives destination">
+            <img src="assets/images/destinations/maldives.jpg" alt="Maldives — crystal-clear waters and tropical island escape" loading="lazy" />
+            <div class="dest-overlay" aria-hidden="true"></div>
+            <div class="dest-info">
+              <div class="dest-num" aria-hidden="true">02</div>
+              <h3 class="dest-name">Maldives</h3>
+              <p class="dest-desc">Crystal-clear lagoons, overwater bungalows, and pristine white sand tropical island escapes.</p>
+              <a href="#contact" class="dest-btn" aria-label="Explore Maldives — contact us">Explore More</a>
+            </div>
+          </article>
+
+          <!-- Bali -->
+          <article class="dest-card reveal delay-3" role="listitem" aria-label="Bali destination">
+            <img src="assets/images/destinations/bali.jpg" alt="Bali — stunning beaches, temples and natural beauty" loading="lazy" />
+            <div class="dest-overlay" aria-hidden="true"></div>
+            <div class="dest-info">
+              <div class="dest-num" aria-hidden="true">03</div>
+              <h3 class="dest-name">Bali</h3>
+              <p class="dest-desc">Stunning beaches, ancient temples, terraced rice paddies, and vibrant natural beauty.</p>
+              <a href="#contact" class="dest-btn" aria-label="Explore Bali — contact us">Explore More</a>
+            </div>
+          </article>
+
+          <!-- Switzerland -->
+          <article class="dest-card reveal delay-4" role="listitem" aria-label="Switzerland destination">
+            <img src="assets/images/destinations/switzerland.jpg" alt="Switzerland — spectacular mountains and picturesque villages" loading="lazy" />
+            <div class="dest-overlay" aria-hidden="true"></div>
+            <div class="dest-info">
+              <div class="dest-num" aria-hidden="true">04</div>
+              <h3 class="dest-name">Switzerland</h3>
+              <p class="dest-desc">Spectacular Alpine mountains, pristine lakes, and charming picturesque villages to explore.</p>
+              <a href="#contact" class="dest-btn" aria-label="Explore Switzerland — contact us">Explore More</a>
+            </div>
+          </article>
+
+          <!-- Dubai -->
+          <article class="dest-card reveal delay-5" role="listitem" aria-label="Dubai destination">
+            <img src="assets/images/destinations/dubai.jpg" alt="Dubai — modern architecture, luxury experiences and desert adventures" loading="lazy" />
+            <div class="dest-overlay" aria-hidden="true"></div>
+            <div class="dest-info">
+              <div class="dest-num" aria-hidden="true">05</div>
+              <h3 class="dest-name">Dubai</h3>
+              <p class="dest-desc">Modern architecture, luxury experiences, golden deserts, and world-class shopping and dining.</p>
+              <a href="#contact" class="dest-btn" aria-label="Explore Dubai — contact us">Explore More</a>
+            </div>
+          </article>
+
+          <!-- Paris -->
+          <article class="dest-card reveal delay-6" role="listitem" aria-label="Paris destination">
+            <img src="assets/images/destinations/paris.jpg" alt="Paris — iconic landmarks, beautiful streets and romantic city" loading="lazy" />
+            <div class="dest-overlay" aria-hidden="true"></div>
+            <div class="dest-info">
+              <div class="dest-num" aria-hidden="true">06</div>
+              <h3 class="dest-name">Paris</h3>
+              <p class="dest-desc">Iconic landmarks, beautiful boulevards, world-class cuisine, and the most romantic city on earth.</p>
+              <a href="#contact" class="dest-btn" aria-label="Explore Paris — contact us">Explore More</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         SECTION 04 — SERVICES
+         =================================================== -->
+    <section id="services" class="section" aria-label="Our services section">
+      <div class="section-inner">
+
+        <!-- Header -->
+        <div class="services-header">
+          <div class="reveal">
+            <div class="section-label" aria-hidden="true">04 — Services</div>
+            <h2 class="section-heading">YOUR JOURNEY,<br />OUR PRIORITY</h2>
+            <p class="section-subheading">Everything You Need for a Perfect Trip.</p>
+            <p class="section-desc">
+              We provide convenient travel solutions to make your journey smooth, comfortable, and stress-free from start to finish.
+            </p>
+          </div>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid" role="list">
+
+          <!-- Tour Packages -->
+          <div class="service-card reveal delay-1" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <i class="fas fa-suitcase-rolling"></i>
+            </div>
+            <h3 class="service-title">Tour Packages</h3>
+            <p class="service-desc">Customized holiday packages designed for individuals, couples, and families. Tailored to your budget and preferences.</p>
+            <span class="service-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Flight Reservations -->
+          <div class="service-card reveal delay-2" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <i class="fas fa-plane-departure"></i>
+            </div>
+            <h3 class="service-title">Flight Reservations</h3>
+            <p class="service-desc">Expert assistance with flight planning, booking, and reservations to get you there comfortably and affordably.</p>
+            <span class="service-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Hotel Bookings -->
+          <div class="service-card reveal delay-3" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <i class="fas fa-hotel"></i>
+            </div>
+            <h3 class="service-title">Hotel Bookings</h3>
+            <p class="service-desc">Comfortable accommodation options across every destination and budget, from boutique hotels to luxury resorts.</p>
+            <span class="service-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Adventure Tours -->
+          <div class="service-card reveal delay-4" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <i class="fas fa-mountain"></i>
+            </div>
+            <h3 class="service-title">Adventure Tours</h3>
+            <p class="service-desc">Exciting activities, thrilling experiences, and unforgettable adventures for the bold and adventurous explorer.</p>
+            <span class="service-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Transportation -->
+          <div class="service-card reveal delay-5" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <i class="fas fa-car-side"></i>
+            </div>
+            <h3 class="service-title">Transportation</h3>
+            <p class="service-desc">Convenient, reliable transportation arrangements for all your travel needs — transfers, rentals, and more.</p>
+            <span class="service-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Travel Planning -->
+          <div class="service-card reveal delay-6" role="listitem">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <i class="fas fa-map"></i>
+            </div>
+            <h3 class="service-title">Travel Planning</h3>
+            <p class="service-desc">Personalized travel itineraries, expert guidance, and meticulous planning to ensure your perfect getaway.</p>
+            <span class="service-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         SECTION 05 — CONTACT
+         =================================================== -->
+    <section id="contact" class="section" aria-label="Contact us section">
+      <div class="section-inner">
+
+        <div class="contact-grid">
+
+          <!-- Contact Info Column -->
+          <div class="contact-info">
+            <div class="reveal">
+              <div class="section-label" aria-hidden="true">05 — Contact Us</div>
+              <h2 class="section-heading">LET'S MAKE YOUR<br />NEXT JOURNEY<br />UNFORGETTABLE</h2>
+              <p class="section-subheading">Your Next Adventure Starts With a Conversation.</p>
+              <p class="section-desc">
+                Have a destination in mind? Let us help you plan your perfect getaway. Contact our team and start planning your next unforgettable experience.
+              </p>
+            </div>
+
+            <div class="contact-details">
+              <div class="contact-item reveal delay-1">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-item-text">
+                  <h4>Email</h4>
+                  <a href="mailto:info@yourtravelcompany.com">info@yourtravelcompany.com</a>
+                </div>
+              </div>
+
+              <div class="contact-item reveal delay-2">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="contact-item-text">
+                  <h4>Phone</h4>
+                  <a href="tel:+94771234567">+94 77 123 4567</a>
+                </div>
+              </div>
+
+              <div class="contact-item reveal delay-3">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-item-text">
+                  <h4>Location</h4>
+                  <p>Sri Lanka</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="reveal delay-4">
+              <div class="social-links" aria-label="Social media links">
+                <a href="#" class="social-link" aria-label="Follow us on Facebook" id="social-fb">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Follow us on Instagram" id="social-ig">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Follow us on Twitter" id="social-tw">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Follow us on YouTube" id="social-yt">
+                  <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Follow us on WhatsApp" id="social-wa">
+                  <i class="fab fa-whatsapp"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Column -->
+          <div class="contact-form-wrap reveal-right">
+            <h3>Send Us a Message</h3>
+            <p>Fill in the form and we'll get back to you within 24 hours.</p>
+
+            <form id="contact-form" novalidate aria-label="Contact form">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="full-name">Full Name</label>
+                  <input
+                    type="text"
+                    id="full-name"
+                    name="full-name"
+                    placeholder="Your full name"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+94 77 000 0000"
+                    autocomplete="tel"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="destination">Preferred Destination</label>
+                  <select id="destination" name="destination">
+                    <option value="" disabled selected>Select destination</option>
+                    <option value="sri-lanka">Sri Lanka</option>
+                    <option value="maldives">Maldives</option>
+                    <option value="bali">Bali</option>
+                    <option value="switzerland">Switzerland</option>
+                    <option value="dubai">Dubai</option>
+                    <option value="paris">Paris</option>
+                    <option value="other">Other Destination</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Tell us about your dream journey…"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="form-submit" id="contact-submit-btn">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                &nbsp; Contact Us
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <div class="logo-icon" aria-hidden="true">CT</div>
+          <span class="brand-name">Cinematic Travels</span>
+        </div>
+        <p>Turning travel dreams into extraordinary realities. Experience the world with premium, personalized journeys crafted just for you.</p>
+        <div class="social-links" aria-label="Footer social media links">
+          <a href="#" class="social-link" aria-label="Facebook" id="footer-fb"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram" id="footer-ig"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter" id="footer-tw"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube" id="footer-yt"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Destinations -->
+      <div class="footer-col">
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="#destinations">Sri Lanka</a></li>
+          <li><a href="#destinations">Maldives</a></li>
+          <li><a href="#destinations">Bali</a></li>
+          <li><a href="#destinations">Switzerland</a></li>
+          <li><a href="#destinations">Dubai</a></li>
+          <li><a href="#destinations">Paris</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#services">Tour Packages</a></li>
+          <li><a href="#services">Flight Reservations</a></li>
+          <li><a href="#services">Hotel Bookings</a></li>
+          <li><a href="#services">Adventure Tours</a></li>
+          <li><a href="#services">Transportation</a></li>
+          <li><a href="#services">Travel Planning</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cinematic Travels. All Rights Reserved. Crafted with <i class="fas fa-heart" style="color:#6CA6D9;" aria-hidden="true"></i> in Sri Lanka.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       AUTH MODAL (Admin / Customer Login & Registration)
+       ===================================================== -->
+  <div id="ct-auth-modal" class="ct-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ct-auth-title">
+    <div class="ct-modal-card">
+      <button type="button" class="ct-modal-close" id="ct-auth-close" aria-label="Close sign in dialog">&times;</button>
+      <div class="section-label" style="margin-bottom:0.5rem;">Account Access</div>
+      <h2 id="ct-auth-title" class="section-heading" style="font-size:1.5rem; margin-bottom:0.4rem;">SIGN IN</h2>
+      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1rem;">
+        Log in as Administrator or Customer to access your dashboard.
+      </p>
+
+      <div class="ct-dash-tabs" style="margin-top:0;">
+        <button type="button" class="ct-dash-tab active" id="ct-tab-login">Sign In</button>
+        <button type="button" class="ct-dash-tab" id="ct-tab-register">Create Account</button>
+      </div>
+
+      <div id="ct-auth-status" class="ct-status-msg" style="display:none;"></div>
+
+      <form id="ct-login-form">
+        <div class="form-group">
+          <label for="ct-login-email">Email Address</label>
+          <input type="email" id="ct-login-email" placeholder="admin@cinematictravels.com" required />
+        </div>
+        <div class="form-group">
+          <label for="ct-login-password">Password</label>
+          <input type="password" id="ct-login-password" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="form-submit" style="padding:0.75rem;">Sign In</button>
+      </form>
+
+      <form id="ct-register-form" style="display:none;">
+        <div class="form-group">
+          <label for="ct-reg-name">Full Name</label>
+          <input type="text" id="ct-reg-name" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="ct-reg-email">Email Address</label>
+          <input type="email" id="ct-reg-email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="ct-reg-phone">Phone Number</label>
+          <input type="tel" id="ct-reg-phone" placeholder="+94 77 000 0000" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ct-reg-pass">Password</label>
+            <input type="password" id="ct-reg-pass" placeholder="Min. 8 chars" required />
+          </div>
+          <div class="form-group">
+            <label for="ct-reg-confirm">Confirm</label>
+            <input type="password" id="ct-reg-confirm" placeholder="Repeat password" required />
+          </div>
+        </div>
+        <button type="submit" class="form-submit" style="padding:0.75rem;">Create Customer Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       ROLE DASHBOARD MODAL (Admin / Customer)
+       ===================================================== -->
+  <div id="ct-dashboard-modal" class="ct-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ct-dash-title">
+    <div class="ct-modal-card ct-modal-wide">
+      <button type="button" class="ct-modal-close" id="ct-dash-close" aria-label="Close dashboard">&times;</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-right:2.5rem;">
+        <div>
+          <div id="ct-dash-role-label" class="section-label" style="margin-bottom:0.3rem;">Dashboard</div>
+          <h2 id="ct-dash-title" class="section-heading" style="font-size:1.5rem; margin-bottom:0;">CINEMATIC TRAVELS</h2>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <a id="ct-open-nextjs-link" href="http://localhost:3000/admin" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm" style="display:none;">Open Full-Page View</a>
+          <button type="button" id="ct-dash-logout" class="btn btn-outline btn-sm">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="ct-dash-tabs" class="ct-dash-tabs"></div>
+      <div id="ct-dash-status" class="ct-status-msg" style="display:none;"></div>
+      <div id="ct-dash-body"></div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>
